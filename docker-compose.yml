@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: network-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DB_URL: "sqlite+aiosqlite:////app/data/app.db"
+      JWT_ALGORITHM: "HS256"
+      JWT_EXPIRE_MINUTES: 3600
+      JWT_SECRET: "fcvuyifjniahjvgbrhui2rahjvgbrhui2rfjniahjvgbrhui2rahvuyifjrhui2rahjvgbrhui2rfjniahjvgbniahjvgbrhui2rahjv"
+    volumes:
+      - backend_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: "http://localhost:8000"
+    container_name: network-frontend
+    ports:
+      - "8001:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:

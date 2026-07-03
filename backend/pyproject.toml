@@ -1,0 +1,22 @@
+[project]
+name="NetSolBackend"
+version="0.1.0"
+dependencies = [
+    'fastapi',
+    'uvicorn[standart]',
+    'alembic',
+    'sqlalchemy[asyncio]',
+    'pydantic',
+    'pydantic-settings',
+    'python-dotenv',
+    'pytest',
+    'pytest-asyncio',
+    'httpx',
+    'aiosqlite',
+    'bcrypt',
+    'python-multipart',
+    'PyJWT'
+]
+
+[tool.setuptools]
+packages=['app']
